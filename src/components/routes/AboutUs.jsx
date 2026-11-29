@@ -1,8 +1,6 @@
+import Img from "../layout/Img";
+import { crane1, crane4 as crane3, crane6 as crane4, khanCrane1 as crane5 } from "../../assets/images";
 import { motion } from "framer-motion";
-import crane1 from "../pages/crane1.jpg";
-import crane3 from "../pages/crane4.jpg";
-import crane4 from "../pages/crane6.jpg";
-import crane5 from "../pages/khanCrane1.jpg";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import { usePageMeta } from "../../hooks/usePageMeta";
@@ -59,8 +57,10 @@ const AboutUs = () => {
             viewport={{ once: true, margin: "-100px" }} 
             className="lg:w-1/2"
           >
-            <img 
-              src={crane1} 
+            <Img 
+              image={crane1} 
+              sizes="(min-width: 1024px) 600px, 100vw" 
+              priority 
               alt="SK Crane Services crane on a Mumbai site" 
               className="w-full h-auto max-h-[30rem] object-cover rounded-xl shadow-lg border-4 border-yellow-500"
             />
@@ -183,8 +183,9 @@ const AboutUs = () => {
               className="group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow"
             >
               <div className="h-48 md:h-56 overflow-hidden">
-                <img 
-                  src={service.image} 
+                <Img 
+                  image={service.image} 
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" 
                   alt={service.title} 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />

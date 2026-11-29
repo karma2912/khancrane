@@ -1,6 +1,5 @@
-import building1 from "./hydraCrane2.webp";
-import faranaCrane from "./faranaCrane.jpg";
-import forkLift from "./forkLift.webp";
+import Img from "../layout/Img";
+import { hydraCrane2 as building1, faranaCrane, forkLift } from "../../assets/images";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 const Page3 = () => {
@@ -23,8 +22,9 @@ const Page3 = () => {
       <div className="w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 mb-12">
         <div className="flex flex-col items-center">
           <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden shadow-lg border-4 border-yellow-500">
-            <img
-              src={faranaCrane}
+            <Img
+              image={faranaCrane}
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
               className="w-full h-full object-cover"
               alt="Farana Crane"
             />
@@ -45,8 +45,9 @@ const Page3 = () => {
 
         <div className="flex flex-col items-center">
           <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden shadow-lg border-4 border-yellow-500">
-            <img
-              src={forkLift}
+            <Img
+              image={forkLift}
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
               className="w-full h-full object-cover"
               alt="ForkLift Crane"
             />
@@ -67,8 +68,9 @@ const Page3 = () => {
 
         <div className="flex flex-col items-center">
           <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden shadow-lg border-4 border-yellow-500">
-            <img
-              src={building1}
+            <Img
+              image={building1}
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
               className="w-full h-full object-cover"
               alt="Hydra Crane"
             />

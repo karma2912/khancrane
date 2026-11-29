@@ -1,5 +1,6 @@
+import Img from "../layout/Img";
+import { khanCrane2 as kcImg } from "../../assets/images";
 import { useState, useEffect, useRef } from "react";
-import kcImg from "./khanCrane2.jpg";
 import Accordion from "./Accordian";
 const Page2 = () => {
   
@@ -31,8 +32,9 @@ const Page2 = () => {
       <div className={`hidden lg:flex lg:w-1/2 xl:w-2/5 transition-opacity duration-1000 ${
         isVisible ? "opacity-100" : "opacity-0"
       } justify-end pr-8`}>
-        <img
-          src={kcImg}
+        <Img
+          image={kcImg}
+          sizes="480px"
           className="h-full max-h-[40rem] w-auto object-contain"
           alt="SK Crane Services crane at work"
           style={{ maxWidth: "100%" }}

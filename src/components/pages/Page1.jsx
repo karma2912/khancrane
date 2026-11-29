@@ -1,9 +1,7 @@
+import Img from "../layout/Img";
+import { khanCrane1 as khanCrane, crane4 as containerLoading, crane6 as materialUnloading, khanCrane1 as heavyEquipment } from "../../assets/images";
 import { useEffect } from 'react';
-import khanCrane from './khanCrane1.jpg';
 import { Link } from 'react-router-dom';
-import containerLoading from "../pages/crane4.jpg";
-import materialUnloading from "../pages/crane6.jpg";
-import heavyEquipment from "../pages/khanCrane1.jpg";
 import { motion } from "framer-motion";
 const Page1 = () => {
   const services = [
@@ -97,8 +95,9 @@ const Page1 = () => {
         </div>
 
         <div className='hidden lg:block'>
-          <img
-            src={khanCrane}
+          <Img
+            image={khanCrane}
+            sizes="1280px"
             className='h-full animate-slide-in transform translate-x-10 opacity-0 transition-all duration-1000 ease-in-out max-w-full'
             style={{ clipPath: 'polygon(0 0,100% 0,100% 100%,25% 100%)' }}
             alt="Crane"
@@ -134,8 +133,9 @@ const Page1 = () => {
               whileHover={{ y: -5 }}
             >
               <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={service.image} 
+                <Img 
+                  image={service.image} 
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" 
                   alt={service.title} 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />

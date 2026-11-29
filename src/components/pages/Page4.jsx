@@ -1,9 +1,5 @@
-import crane1 from "./crane1.jpg";
-import crane6 from "./crane2.jpg";
-import crane5 from "./crane3.jpg";
-import crane4 from "./crane4.jpg";
-import crane2 from "./khanCrane2.jpg";
-import crane3 from "./crane6.jpg";
+import Img from "../layout/Img";
+import { crane1, crane2 as crane6, crane3 as crane5, crane4, khanCrane2 as crane2, crane6 as crane3 } from "../../assets/images";
 const Page4 = () => {
   return (
     <>
@@ -28,24 +24,24 @@ const Page4 = () => {
         </div>
         <div className="flex md:flex-row flex-col justify-center md:items-start items-center">
           <div>
-            <img src={crane1} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane1} sizes="(min-width: 768px) 480px, 100vw" className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
           <div>
-            <img src={crane2} className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane2} sizes="(min-width: 768px) 480px, 100vw" className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
           <div>
-            <img src={crane3} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane3} sizes="(min-width: 768px) 480px, 100vw" className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
         </div>
         <div className="flex md:flex-row flex-col justify-center md:items-end items-center mb-10">
           <div>
-            <img src={crane4} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane4} sizes="(min-width: 768px) 480px, 100vw" className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
           <div>
-            <img src={crane5} className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane5} sizes="(min-width: 768px) 480px, 100vw" className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
           <div>
-            <img src={crane6} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
+            <Img image={crane6} sizes="(min-width: 768px) 480px, 100vw" className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" />
           </div>
         </div>
       </div>

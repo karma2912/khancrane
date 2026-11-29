@@ -1,7 +1,8 @@
+import Img from "../layout/Img";
+import { logo as kcLogo } from "../../assets/images";
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { FaBars, FaTimes, FaPhoneVolume } from "react-icons/fa";
-import kcLogo from "./skcranelogo.png";
 import { PHONES } from "../../config/business";
 import { PhoneLink } from "../layout/ContactLinks";
 
@@ -21,8 +22,10 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-3 md:py-4">
           <Link to="/" className="flex items-center" onClick={close}>
-            <img
-              src={kcLogo}
+            <Img
+              image={kcLogo}
+              sizes="96px"
+              priority
               className="h-16 w-16 md:h-24 md:w-24"
               width="96"
               height="96"

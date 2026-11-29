@@ -1,12 +1,9 @@
+import Img from "../layout/Img";
+import { crane2 as craneServiceHero, crane4 as containerLoading, crane6 as materialUnloading, khanCrane1 as heavyEquipment, crane1 as industrialCrane } from "../../assets/images";
 import { Link } from "react-router-dom";
 import { PhoneLink } from "../layout/ContactLinks";
 import { PHONES } from "../../config/business";
 import { motion } from "framer-motion";
-import craneServiceHero from "../pages/crane2.jpg";
-import containerLoading from "../pages/crane4.jpg";
-import materialUnloading from "../pages/crane6.jpg";
-import heavyEquipment from "../pages/khanCrane1.jpg";
-import industrialCrane from "../pages/crane1.jpg";
 import { usePageMeta } from "../../hooks/usePageMeta";
 const services = [
   {
@@ -55,8 +52,10 @@ const Services = () => {
   return (
     <div className="min-h-screen w-full text-gray-900 bg-gray-50 overflow-x-hidden">
       <div className="relative h-[70vh] flex flex-col justify-center items-center text-center bg-cover bg-center overflow-hidden">
-        <img 
-          src={craneServiceHero} 
+        <Img 
+          image={craneServiceHero} 
+          sizes="100vw" 
+          priority 
           alt="Crane loading services" 
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -111,8 +110,9 @@ const Services = () => {
               whileHover={{ y: -5 }}
             >
               <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={service.image} 
+                <Img 
+                  image={service.image} 
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" 
                   alt={service.title} 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
@@ -221,8 +221,9 @@ const Services = () => {
             >
               <div className="md:flex">
                 <div className="md:flex-shrink-0 md:w-1/2">
-                  <img 
-                    src={industrialCrane} 
+                  <Img 
+                    image={industrialCrane} 
+                    sizes="(min-width: 768px) 300px, 100vw" 
                     alt="Industrial crane" 
                     className="h-full w-full object-cover"
                   />
@@ -265,8 +266,9 @@ const Services = () => {
             >
               <div className="md:flex flex-row-reverse">
                 <div className="md:flex-shrink-0 md:w-1/2">
-                  <img 
-                    src={heavyEquipment} 
+                  <Img 
+                    image={heavyEquipment} 
+                    sizes="(min-width: 768px) 300px, 100vw" 
                     alt="Forklift crane" 
                     className="h-full w-full object-cover"
                   />
@@ -305,8 +307,9 @@ const Services = () => {
 
       <div className="relative py-20 bg-gray-900 text-white overflow-hidden">
         <div className="absolute inset-0">
-          <img 
-            src={craneServiceHero} 
+          <Img 
+            image={craneServiceHero} 
+            sizes="100vw" 
             alt="Crane service background" 
             className="w-full h-full object-cover opacity-20"
           />
