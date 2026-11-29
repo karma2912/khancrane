@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaPhoneAlt, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
-import { PHONES, fullAddress, mapEmbedUrl } from "../../config/business";
+import { PHONES, fullAddress, mapEmbedUrl, mapLinkUrl } from "../../config/business";
 import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
 import { usePageMeta } from "../../hooks/usePageMeta";
 
@@ -103,11 +103,12 @@ const Contact = () => {
   return (
     <div>
       <section className="text-gray-700 relative">
-        <div className="absolute inset-0 bg-gray-300">
+        <div className="absolute inset-0 bg-gray-300 overflow-hidden">
+          {/* Shifted up 80px so the embed's "Open in Maps" button is out of view */}
           <iframe
             width="100%"
-            height="100%"
             frameBorder="0"
+            className="absolute left-0 w-full -top-20 h-[calc(100%+5rem)]"
             loading="lazy"
             title="Map: SK Crane Services, Charkop, Kandivali West"
             src={mapEmbedUrl()}
@@ -139,7 +140,17 @@ const Contact = () => {
               {PHONES.primary.display} (calls &amp; WhatsApp) · {PHONES.secondary.display} (calls)
             </p>
             <p className="text-sm text-gray-700 mb-6 flex items-start gap-2">
-              <FaMapMarkerAlt className="mt-1 shrink-0" aria-hidden="true" /> {fullAddress()}
+              <a
+                href={mapLinkUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 mt-1 text-yellow-700 hover:text-[#1b273a] transition"
+                aria-label="Open location in Google Maps"
+                title="Open in Google Maps"
+              >
+                <FaMapMarkerAlt aria-hidden="true" />
+              </a>
+              <span>{fullAddress()}</span>
             </p>
 
             <form onSubmit={onSubmit}>

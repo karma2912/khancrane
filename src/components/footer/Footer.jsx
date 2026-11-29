@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
-import { BUSINESS, PHONES, fullAddress } from "../../config/business";
+import { BUSINESS, PHONES, fullAddress, mapLinkUrl } from "../../config/business";
 import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
 
 const linkClass = "text-gray-400 hover:text-white transition";
@@ -59,7 +59,16 @@ const Footer = () => {
               </a>
             </p>
             <p className="flex items-start space-x-2">
-              <FaMapMarkerAlt className="text-gray-400 shrink-0 mt-1" aria-hidden="true" />
+              <a
+                href={mapLinkUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 mt-1 text-gray-400 hover:text-yellow-500 transition"
+                aria-label="Open location in Google Maps"
+                title="Open in Google Maps"
+              >
+                <FaMapMarkerAlt aria-hidden="true" />
+              </a>
               <span className="text-gray-400">{fullAddress()}</span>
             </p>
           </div>
