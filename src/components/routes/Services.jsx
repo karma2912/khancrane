@@ -1,5 +1,5 @@
-import React from "react";
-import { useEffect } from "react";
+import { PhoneLink } from "../layout/ContactLinks";
+import { PHONES } from "../../config/business";
 import { motion } from "framer-motion";
 import craneServiceHero from "../pages/crane2.jpg";
 import containerLoading from "../pages/crane4.jpg";
@@ -44,9 +44,6 @@ const services = [
 ];
 
 const Services = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
   
   return (
     <div className="min-h-screen w-full text-gray-900 bg-gray-50 overflow-x-hidden">
@@ -344,13 +341,12 @@ const Services = () => {
             <button className="bg-amber-500 text-white px-8 py-3 rounded-lg hover:bg-amber-600 transition duration-300 font-semibold shadow-lg">
               Get a Free Quote
             </button>
-            <button className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-gray-900 transition duration-300 font-semibold">
-            <a
-          href={`tel:9821661352`}
-        >
-          Call +91 9821661352
-        </a>
-            </button>
+            <PhoneLink
+              placement="services_cta"
+              className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-gray-900 transition duration-300 font-semibold"
+            >
+              Call {PHONES.primary.display}
+            </PhoneLink>
           </motion.div>
         </div>
       </div>

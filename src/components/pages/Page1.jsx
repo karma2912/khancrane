@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import khanCrane from './khanCrane1.jpg';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -58,9 +58,6 @@ const Page1 = () => {
     }, 100);
   }, []);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
 
   return (
     <>

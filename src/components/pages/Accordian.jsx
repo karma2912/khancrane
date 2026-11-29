@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const Accordion = () => {
   const [toggle1, setToggle1] = useState(false);
@@ -145,7 +145,7 @@ const Accordion = () => {
         >
           <div className="p-5 border border-gray-200 bg-white rounded-b-xl">
             <p className="text-gray-600">
-              SK Cranes is based in <strong>Kandivali, Mumbai</strong> and we proudly serve the entire Mumbai region. Whether you're in the heart of the city or the outskirts, our team is ready to deliver top-notch crane services wherever you need us. With our extensive fleet and experienced operators, we ensure timely and efficient service across all locations.
+              SK Cranes is based in <strong>Kandivali, Mumbai</strong> and we proudly serve the entire Mumbai region. Whether you&apos;re in the heart of the city or the outskirts, our team is ready to deliver top-notch crane services wherever you need us. With our extensive fleet and experienced operators, we ensure timely and efficient service across all locations.
             </p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import kcImg from "./khanCrane2.jpg";
 import Accordion from "./Accordian";
 import { Helmet } from 'react-helmet';

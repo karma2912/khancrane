@@ -1,10 +1,14 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { BUSINESS, PHONES, fullAddress } from "../../config/business";
+import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
+
+const linkClass = "text-gray-400 hover:text-white transition";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-100 text-gray-800 py-12 px-6 md:px-16" style={{backgroundColor: "#1b273a"}} >
+    <footer className="text-gray-300 py-12 px-6 md:px-16 pb-36 md:pb-12" style={{ backgroundColor: "#1b273a" }}>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -12,27 +16,20 @@ const Footer = () => {
         viewport={{ once: true }}
         className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-7"
       >
-
         <div>
-          <h2 className="text-2xl font-bold text-white">SK Crane</h2>
-          <p className="mt-3 text-gray-500">
+          <h2 className="text-2xl font-bold text-white">SK Crane Services</h2>
+          <p className="mt-3 text-gray-400">
             Providing top-quality crane services 24/7 for all your heavy lifting needs.
           </p>
-          <div className="mt-4 flex space-x-4">
-            <a href="#" className="text-gray-500 hover:text-white transition"><FaFacebook size={24} /></a>
-            <a href="#" className="text-gray-500 hover:text-white transition"><FaTwitter size={24} /></a>
-            <a href="#" className="text-gray-500 hover:text-white transition"><FaInstagram size={24} /></a>
-            <a href="#" className="text-gray-500 hover:text-white transition"><FaLinkedin size={24} /></a>
-          </div>
         </div>
 
         <div>
           <h3 className="text-xl font-semibold text-white">Quick Links</h3>
           <ul className="mt-3 space-y-2">
-            <li><a href="#" className="text-gray-500 hover:text-white transition">Home</a></li>
-            <li><a href="#" className="text-gray-500 hover:text-white transition">Services</a></li>
-            <li><a href="#" className="text-gray-500 hover:text-white transition">About Us</a></li>
-            <li><a href="#" className="text-gray-500 hover:text-white transition">Contact</a></li>
+            <li><Link to="/" className={linkClass}>Home</Link></li>
+            <li><Link to="/services" className={linkClass}>Services</Link></li>
+            <li><Link to="/about" className={linkClass}>About Us</Link></li>
+            <li><Link to="/contact" className={linkClass}>Contact</Link></li>
           </ul>
         </div>
 
@@ -40,33 +37,37 @@ const Footer = () => {
           <h3 className="text-xl font-semibold text-white">Contact Us</h3>
           <div className="mt-3 space-y-2">
             <p className="flex items-center space-x-2">
-              <FaPhoneAlt className="text-gray-500" />
-              <span><a href="tel:9821661352" className="text-gray-500 hover:text-white transition">+919967519974</a></span>
+              <FaPhoneAlt className="text-gray-400 shrink-0" aria-hidden="true" />
+              <PhoneLink phone={PHONES.primary} placement="footer" className={linkClass} />
             </p>
             <p className="flex items-center space-x-2">
-              <FaPhoneAlt className="text-gray-500" />
-              <span><a href="tel:xx" className="text-gray-500 hover:text-white transition">+918369594756</a></span>
+              <FaWhatsapp className="text-gray-400 shrink-0" aria-hidden="true" />
+              <WhatsAppLink placement="footer" className={linkClass}>
+                WhatsApp {PHONES.primary.display}
+              </WhatsAppLink>
             </p>
             <p className="flex items-center space-x-2">
-              <FaEnvelope className="text-gray-500" />
-              <span><a href="mailto:khancraneservice53@gmail.com" className="text-gray-500 hover:text-white transition">khancraneservice53@gmail.com</a></span>
+              <FaPhoneAlt className="text-gray-400 shrink-0" aria-hidden="true" />
+              <PhoneLink phone={PHONES.secondary} placement="footer_secondary" className={linkClass} />
             </p>
             <p className="flex items-center space-x-2">
-              <FaMapMarkerAlt className="text-gray-500" />
-              <span className="text-gray-500 hover:text-white">Kandivali (W), Mumbai</span>
+              <FaEnvelope className="text-gray-400 shrink-0" aria-hidden="true" />
+              <a href={`mailto:${BUSINESS.email}`} className={`${linkClass} break-all`}>
+                {BUSINESS.email}
+              </a>
+            </p>
+            <p className="flex items-start space-x-2">
+              <FaMapMarkerAlt className="text-gray-400 shrink-0 mt-1" aria-hidden="true" />
+              <span className="text-gray-400">{fullAddress()}</span>
             </p>
           </div>
         </div>
       </motion.div>
-      <motion.div 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        viewport={{ once: true }}
-        className="text-center text-gray-500 mt-12 border-t pt-6"
-      >
-        <p className="text-white">&copy; {new Date().getFullYear()} Your Company. All Rights Reserved.</p>
-      </motion.div>
+      <div className="text-center text-gray-400 mt-12 border-t border-gray-600 pt-6">
+        <p className="text-white">
+          &copy; {new Date().getFullYear()} {BUSINESS.name}. All Rights Reserved.
+        </p>
+      </div>
     </footer>
   );
 };

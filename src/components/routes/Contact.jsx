@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet";
 const Contact = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
   const [isSent, setIsSent] = useState(false); 
   const [isSubmitting, setIsSubmitting] = useState(false); 
 

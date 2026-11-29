@@ -1,8 +1,8 @@
-import React from "react";
 import building1 from "./hydraCrane2.webp";
 import faranaCrane from "./faranaCrane.jpg";
 import forkLift from "./forkLift.webp";
 import { Link } from "react-router-dom";
+import { FaArrowRight } from "react-icons/fa";
 import { Helmet } from 'react-helmet';
 const Page3 = () => {
   return (
@@ -43,7 +43,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <i className="fa-solid fa-arrow-right ml-2"></i>
+              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -65,7 +65,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <i className="fa-solid fa-arrow-right ml-2"></i>
+              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <i className="fa-solid fa-arrow-right ml-2"></i>
+              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>

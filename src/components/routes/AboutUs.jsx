@@ -1,12 +1,11 @@
-import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import crane1 from "../pages/crane1.jpg";
-import crane2 from "../pages/crane2.jpg";
 import crane3 from "../pages/crane4.jpg";
 import crane4 from "../pages/crane6.jpg";
 import { Helmet } from "react-helmet";
 import crane5 from "../pages/khanCrane1.jpg";
 import { Link } from "react-router-dom";
+import { FaArrowRight } from "react-icons/fa";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 50 },
@@ -24,9 +23,6 @@ const fadeInRight = {
 };
 
 const AboutUs = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
 
   return (
     <div className="w-full bg-white text-[#1b273a] py-12 md:py-20 px-4 sm:px-6 lg:px-8">
@@ -201,7 +197,7 @@ const AboutUs = () => {
                   to="/services" 
                   className="text-yellow-600 hover:text-yellow-700 font-medium inline-flex items-center"
                 >
-                  Learn more <i className="fa-solid fa-arrow-right ml-2"></i>
+                  Learn more <FaArrowRight className="ml-2" aria-hidden="true" />
                 </Link>
               </div>
             </motion.div>

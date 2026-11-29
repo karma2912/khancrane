@@ -1,132 +1,108 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
+import { FaBars, FaTimes, FaPhoneVolume } from "react-icons/fa";
 import kcLogo from "./skcranelogo.png";
-import WhatsApp from "./Whatsapp";
+import { PHONES } from "../../config/business";
+import { PhoneLink } from "../layout/ContactLinks";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact" },
+];
 
 const Navbar = () => {
-  const [toggle, setToggle] = useState(false);
-  const toggleButton = () => {
-    setToggle(!toggle);
-  };
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
     <header className="w-full bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-3 md:py-4">
-          <div className="flex items-center">
-            <img src={kcLogo} className="h-16 w-16 md:h-24 md:w-24" alt="Khan Crane Services Logo" />
+          <Link to="/" className="flex items-center" onClick={close}>
+            <img
+              src={kcLogo}
+              className="h-16 w-16 md:h-24 md:w-24"
+              width="96"
+              height="96"
+              alt="SK Crane Services logo"
+            />
             <span className="ml-3 text-xl md:text-2xl font-semibold">SK CRANE SERVICES</span>
-          </div>
+          </Link>
 
           <div className="hidden md:flex items-center space-x-6">
             <div className="flex items-center">
-              <i className="fa-solid fa-phone-volume text-2xl mr-2"></i>
+              <FaPhoneVolume className="text-2xl mr-2" aria-hidden="true" />
               <div>
-                <div className="text-sm">Online Appointment:</div>
-                <div className="font-medium"></div>
+                <div className="text-sm">Call 24/7:</div>
+                <PhoneLink placement="header" className="font-medium hover:text-yellow-600" />
               </div>
             </div>
-            <Link 
-              className="px-4 py-2 border-2 font-semibold border-yellow-500 rounded-lg bg-yellow-500 hover:bg-yellow-600 transition-colors duration-300 text-lg" 
-              to='/contact'
+            <Link
+              className="px-4 py-2 border-2 font-semibold border-yellow-500 rounded-lg bg-yellow-500 hover:bg-yellow-600 transition-colors duration-300 text-lg"
+              to="/contact"
             >
-              Appointment
+              Get a Quote
             </Link>
           </div>
 
-          <button 
-            className="md:hidden text-2xl focus:outline-none" 
-            onClick={toggleButton}
-            aria-label="Toggle menu"
+          <button
+            className="md:hidden text-2xl focus:outline-none p-2"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
           >
-            <i className={`fa-solid ${toggle ? 'fa-times' : 'fa-bars'}`}></i>
+            {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
           </button>
         </div>
 
-        {toggle && (
+        {open && (
           <div className="md:hidden bg-gray-50 rounded-lg shadow-md p-4 mb-3">
-            <div className="flex flex-col space-y-4">
-              <NavLink
-                to="/"
-                className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700"}
-                onClick={toggleButton}
+            <nav className="flex flex-col space-y-4">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end
+                  className={({ isActive }) =>
+                    isActive ? "text-yellow-600 font-semibold" : "text-gray-700"
+                  }
+                  onClick={close}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <PhoneLink
+                placement="mobile_menu"
+                className="flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-yellow-500 font-semibold"
               >
-                Home
-              </NavLink>
-              <NavLink
-                to="/services"
-                className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700"}
-                onClick={toggleButton}
-              >
-                Services
-              </NavLink>
-              <NavLink
-                to="/about"
-                className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700"}
-                onClick={toggleButton}
-              >
-                About Us
-              </NavLink>
-              <NavLink
-                to="/contact"
-                className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700"}
-                onClick={toggleButton}
-              >
-                Contact
-              </NavLink>
-            </div>
-            <div className="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
-              <WhatsApp />
-              <a href="#" className="text-gray-600 hover:text-blue-600">
-                <i className="fa-brands fa-meta text-xl"></i>
-              </a>
-              <a href="#" className="text-gray-600 hover:text-red-600">
-                <i className="fa-brands fa-youtube text-xl"></i>
-              </a>
+                <FaPhoneVolume aria-hidden="true" /> Call {PHONES.primary.display}
+              </PhoneLink>
             </div>
           </div>
         )}
 
         <div className="hidden md:flex justify-between items-center py-3 border-t border-b border-gray-200">
-     
-          <div className="flex items-center space-x-4">
-            <WhatsApp />
-            <a href="#" className="text-gray-600 hover:text-blue-600">
-              <i className="fa-brands fa-meta text-xl"></i>
-            </a>
-            <a href="#" className="text-gray-600 hover:text-red-600">
-              <i className="fa-brands fa-youtube text-xl"></i>
-            </a>
-          </div>
-
           <nav className="flex space-x-8">
-            <NavLink
-              to="/"
-              className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700 hover:text-yellow-500"}
-            >
-              Home
-            </NavLink>
-            <NavLink
-              to="/services"
-              className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700 hover:text-yellow-500"}
-            >
-              Services
-            </NavLink>
-            <NavLink
-              to="/about"
-              className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700 hover:text-yellow-500"}
-            >
-              About Us
-            </NavLink>
-            <NavLink
-              to="/contact"
-              className={({isActive}) => isActive ? "text-yellow-500 font-semibold" : "text-gray-700 hover:text-yellow-500"}
-            >
-              Contact
-            </NavLink>
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-yellow-600 font-semibold"
+                    : "text-gray-700 hover:text-yellow-600"
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
-
-          <div className="font-semibold text-gray-700">Explore</div>
+          <div className="font-semibold text-gray-700">24/7 crane service across Mumbai</div>
         </div>
       </div>
     </header>

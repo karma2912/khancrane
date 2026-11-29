@@ -1,4 +1,3 @@
-import React from "react";
 import crane1 from "./crane1.jpg";
 import crane6 from "./crane2.jpg";
 import crane5 from "./crane3.jpg";
