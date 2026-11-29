@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import kcImg from "./khanCrane2.jpg";
 import Accordion from "./Accordian";
-import { Helmet } from 'react-helmet';
 const Page2 = () => {
   
   const [isVisible, setIsVisible] = useState(false);
@@ -29,10 +28,6 @@ const Page2 = () => {
       ref={pageRef}
       className="w-full overflow-hidden min-h-[80vh] lg:min-h-[48rem] flex flex-col lg:flex-row justify-center items-center bg-white px-6 md:px-12 py-12 lg:py-0"
     >
-      <Helmet>
-        <title>SK Crane Services | Home</title>
-        <meta name="description" content="Welcome to Khan Crane Service – trusted crane rental in Mumbai." />
-      </Helmet>
       <div className={`hidden lg:flex lg:w-1/2 xl:w-2/5 transition-opacity duration-1000 ${
         isVisible ? "opacity-100" : "opacity-0"
       } justify-end pr-8`}>
@@ -53,11 +48,11 @@ const Page2 = () => {
             <div className="pt-6 gap-5">
               <div className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold flex gap-5">
                 <div className="w-1 bg-yellow-500"></div>
-                <div>
+                <h2>
                   WHY MUMBAI TRUSTS
                   <br />
                   SK CRANE SERVICES
-                </div>
+                </h2>
               </div>
             </div>
             <div className="text-base pt-4">

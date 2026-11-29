@@ -4,6 +4,7 @@ import { FaPhoneAlt, FaWhatsapp, FaCheckCircle } from "react-icons/fa";
 import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
 import { PHONES } from "../../config/business";
 import { trackLead } from "../../lib/tracking";
+import { usePageMeta } from "../../hooks/usePageMeta";
 
 const firedInMemory = new Set();
 
@@ -22,6 +23,7 @@ const claimLead = (id) => {
 };
 
 const ThankYou = () => {
+  usePageMeta({ title: "Thank You | SK Crane Services", noindex: true });
   const location = useLocation();
   const navigate = useNavigate();
   const leadId = location.state?.leadId;

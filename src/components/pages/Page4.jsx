@@ -4,14 +4,9 @@ import crane5 from "./crane3.jpg";
 import crane4 from "./crane4.jpg";
 import crane2 from "./khanCrane2.jpg";
 import crane3 from "./crane6.jpg";
-import { Helmet } from 'react-helmet';
 const Page4 = () => {
   return (
     <>
-    <Helmet>
-        <title>SK Crane Service | Home</title>
-        <meta name="description" content="Welcome to SK Crane Service – trusted crane rental in Mumbai." />
-      </Helmet>
       <div className="min-h-[48rem] w-full bg-gray-100 flex flex-col justify-center items-center">
         <div className="md:text-center text-start">
           <div className="relative flex flex-col justify-center ">
@@ -19,7 +14,7 @@ const Page4 = () => {
               CRANE PROJECTS
               <div className="pt-6 gap-5">
                 <div className="text-5xl font-bold flex gap-5">
-                  <div className="w-1 bg-yellow-500"></div>OUR RECENT PROJECTS
+                  <div className="w-1 bg-yellow-500"></div><h2>OUR RECENT PROJECTS</h2>
                 </div>
               </div>
               <div className="text-base pt-4">
@@ -33,24 +28,24 @@ const Page4 = () => {
         </div>
         <div className="flex md:flex-row flex-col justify-center md:items-start items-center">
           <div>
-            <img src={crane1} className="md:w-[30rem] w-full p-5"></img>
+            <img src={crane1} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
           <div>
-            <img src={crane2} className="h-[30rem] w-full p-5"></img>
+            <img src={crane2} className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
           <div>
-            <img src={crane3} className="md:w-[30rem] w-full p-5"></img>
+            <img src={crane3} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
         </div>
         <div className="flex md:flex-row flex-col justify-center md:items-end items-center mb-10">
           <div>
-            <img src={crane4} className="md:w-[30rem] w-full p-5"></img>
+            <img src={crane4} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
           <div>
-            <img src={crane5} className="h-[30rem] w-full p-5"></img>
+            <img src={crane5} className="h-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
           <div>
-            <img src={crane6} className="md:w-[30rem] w-full p-5"></img>
+            <img src={crane6} className="md:w-[30rem] w-full p-5" alt="Crane project by SK Crane Services" loading="lazy" />
           </div>
         </div>
       </div>

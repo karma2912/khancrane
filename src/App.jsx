@@ -1,23 +1,11 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import Page1 from "./components/pages/Page1";
-import Page2 from "./components/pages/Page2";
-import Page3 from "./components/pages/Page3";
-import Page4 from "./components/pages/Page4";
+import Home from "./components/routes/Home";
 import Services from "./components/routes/Services";
 import AboutUs from "./components/routes/AboutUs";
 import Contact from "./components/routes/Contact";
-import NotFound from "./components/routes/NotFound";
 import ThankYou from "./components/routes/ThankYou";
-
-const Home = () => (
-  <>
-    <Page1 />
-    <Page2 />
-    <Page3 />
-    <Page4 />
-  </>
-);
+import NotFound from "./components/routes/NotFound";
 
 function App() {
   return (

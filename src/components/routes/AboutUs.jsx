@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import crane1 from "../pages/crane1.jpg";
 import crane3 from "../pages/crane4.jpg";
 import crane4 from "../pages/crane6.jpg";
-import { Helmet } from "react-helmet";
 import crane5 from "../pages/khanCrane1.jpg";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
+import { usePageMeta } from "../../hooks/usePageMeta";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 50 },
@@ -23,16 +23,15 @@ const fadeInRight = {
 };
 
 const AboutUs = () => {
+  usePageMeta({
+    title: "About SK Crane Services | Crane Hire in Mumbai Since 2011",
+    description:
+      "15+ years and 1000+ projects: SK Crane Services provides mobile, hydraulic, Hydra and Farana cranes and JCBs across Mumbai from Charkop, Kandivali West.",
+    path: "/about",
+  });
 
   return (
     <div className="w-full bg-white text-[#1b273a] py-12 md:py-20 px-4 sm:px-6 lg:px-8">
-      <Helmet>
-        <title>About Khan Crane Service | Trusted Crane Experts</title>
-        <meta
-          name="description"
-          content="Learn about Khan Crane Service – a leading crane rental company in Mumbai with over 11 years of experience and 1000+ successful projects."
-        />
-      </Helmet>
       <motion.div 
         initial="hidden" 
         animate="visible" 

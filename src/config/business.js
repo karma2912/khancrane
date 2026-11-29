@@ -1,6 +1,8 @@
 // Single source of truth for business facts shown on the site.
 // Change a number or address here and every link/label updates.
 
+export const SITE_URL = "https://skcraneservice.in";
+
 export const BUSINESS = {
   name: "SK Crane Services",
   email: "khancraneservice53@gmail.com",

@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { PhoneLink } from "../layout/ContactLinks";
 import { PHONES } from "../../config/business";
+import { usePageMeta } from "../../hooks/usePageMeta";
 
-const NotFound = () => (
+const NotFound = () => {
+  usePageMeta({ title: "Page Not Found | SK Crane Services", noindex: true });
+  return (
   <section className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6 py-20 bg-gray-50">
     <p className="text-yellow-600 font-semibold tracking-wide">404</p>
     <h1 className="mt-2 text-3xl md:text-4xl font-bold text-[#1b273a]">Page not found</h1>
@@ -24,6 +27,7 @@ const NotFound = () => (
       </PhoneLink>
     </div>
   </section>
-);
+  );
+};
 
 export default NotFound;

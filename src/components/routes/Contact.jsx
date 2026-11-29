@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { FaPhoneAlt, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
 import { PHONES, fullAddress } from "../../config/business";
 import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
+import { usePageMeta } from "../../hooks/usePageMeta";
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
 
@@ -41,6 +41,12 @@ const inputClass =
 const labelClass = "block leading-7 text-sm text-gray-700";
 
 const Contact = () => {
+  usePageMeta({
+    title: "Contact SK Crane Services | Call or WhatsApp 24/7",
+    description:
+      "Call or WhatsApp +91 99675 19974 for crane hire in Mumbai, we reply within minutes. Room No Cen-288, Khan Galli, Charkop, Kandivali West, Mumbai 400067.",
+    path: "/contact",
+  });
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -96,13 +102,6 @@ const Contact = () => {
 
   return (
     <div>
-      <Helmet>
-        <title>Contact SK Crane Service | Trusted Crane Experts</title>
-        <meta
-          name="description"
-          content="Learn about SK Crane Service – a leading crane rental company in Mumbai with over 11 years of experience and 1000+ successful projects."
-        />
-      </Helmet>
       <section className="text-gray-700 relative">
         <div className="absolute inset-0 bg-gray-300">
           <iframe
