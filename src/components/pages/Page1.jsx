@@ -32,22 +32,18 @@ const Page1 = () => {
       image: heavyEquipment,
       description: "Expert installation and positioning of heavy machinery for manufacturing plants and industrial facilities. We provide turnkey solutions for equipment placement and alignment.",
       features: [
-        "Millimeter precision",
+        "Precise placement",
         "Factory equipment expertise",
         "Safety-first approach",
         "Custom lift planning"
       ]
     },
   ];
+  // Hero text is visible on first paint (it is the LCP element); only the
+  // desktop hero photo slides in.
   useEffect(() => {
-    const textElements = document.querySelectorAll('.animate-fade-in');
     const imageElement = document.querySelector('.animate-slide-in');
-    
     setTimeout(() => {
-      textElements.forEach((element) => {
-        element.classList.remove('opacity-0');
-        element.classList.add('opacity-100');
-      });
       if (imageElement) {
         imageElement.classList.remove('translate-x-10', 'opacity-0');
         imageElement.classList.add('translate-x-0', 'opacity-100');
@@ -61,17 +57,20 @@ const Page1 = () => {
 
       <div className='min-h-[70vh] md:min-h-[48rem] w-full text-white bg-[#1b273a] flex flex-col lg:flex-row justify-center lg:justify-end items-center overflow-hidden'>
         <div className='relative flex flex-col px-6 md:px-12 lg:pl-40 justify-center py-20 lg:py-0 w-full lg:w-auto'>
-          <div className='text-lg animate-fade-in opacity-0 transition-opacity duration-1000'>
+          <div className='text-lg'>
             SK CRANE SERVICES
             <div className='pt-6 gap-5'>
-              <div className='text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold flex gap-5 animate-fade-in opacity-0 transition-opacity duration-1000 delay-200'>
-                <div className='w-1 bg-yellow-500'></div>
-                <h1>
-                  WE OFFER <br /> GREAT SERVICE
+              <div className='text-4xl md:text-5xl xl:text-6xl font-bold flex gap-5'>
+                <div className='w-1 bg-yellow-500 shrink-0'></div>
+                <h1 className='uppercase lg:whitespace-nowrap'>
+                  Crane on Hire <br /> in Mumbai, 24/7
                 </h1>
               </div>
             </div>
-            <div className='text-base pt-4 animate-fade-in opacity-0 transition-opacity duration-1000 delay-500'>
+            <p className='pt-4 text-xl md:text-2xl font-semibold tracking-wide text-yellow-500'>
+              WE OFFER GREAT SERVICE
+            </p>
+            <div className='text-base pt-4'>
               We rent our cranes for all needs of services required. You can have{' '}
               <br className='hidden lg:block' />
               your own driver to drive the crane or we can send from our sector{' '}
@@ -87,7 +86,7 @@ const Page1 = () => {
           </p>
             </div>
           </div>
-          <div className='pt-10 animate-fade-in opacity-0 transition-opacity duration-1000 delay-700'>
+          <div className='pt-10'>
             <Link className='h-14 w-36 bg-yellow-500 text-[#1b273a] font-semibold p-3 transition-colors duration-300 hover:bg-yellow-600 rounded-lg flex items-center justify-center' to='/about'>
               ABOUT US
             </Link>

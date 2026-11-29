@@ -51,12 +51,38 @@ const debugLog = (message, data) => {
   }
 };
 
+// index.html defines dataLayer, the gtag() stub and __landingUrl in an
+// inline <script> before anything else runs; this is only a fallback.
 window.dataLayer = window.dataLayer || [];
 function gtag() {
   // gtag.js expects the real `arguments` object, not an array.
   window.dataLayer.push(arguments);
 }
 window.gtag = window.gtag || gtag;
+
+// The URL the visitor landed on (with gclid / utm_*), captured before the
+// SPA can change the address bar.
+const LANDING_URL = window.__landingUrl || window.location.href;
+
+// Google's conversion linker reads gclid/gbraid/wbraid from the *live*
+// address bar when gtag.js runs (page_location alone is not enough). Until
+// gtag.js has loaded, keepAdClickIdsInUrl() re-adds them after SPA route
+// changes so a quick tap on a menu link can't drop the ad click.
+const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid", "gad_source", "gad_campaignid"];
+const landingAdParams = (() => {
+  const out = new URLSearchParams();
+  try {
+    const landing = new URL(LANDING_URL);
+    for (const k of AD_CLICK_PARAMS) {
+      const v = landing.searchParams.get(k);
+      if (v) out.set(k, v);
+    }
+  } catch {
+    /* malformed URL: nothing to carry */
+  }
+  return out;
+})();
+let gtagSettled = false; // true once gtag.js has loaded (or failed / not used)
 
 let started = false;
 
@@ -65,6 +91,7 @@ export const initTracking = () => {
   started = true;
 
   debugLog("config", {
+    landing: LANDING_URL,
     ads: ADS_ID || "(missing)",
     ga4: GA4_ID || "(missing)",
     labels: {
@@ -73,24 +100,35 @@ export const initTracking = () => {
       lead: LABELS.lead || "(missing)",
     },
   });
+  if (!ADS_ID) gtagSettled = true;
   if (!ADS_ID && !GA4_ID) return;
 
+  // Load gtag.js right away (async, non-blocking). Anything sent before it
+  // arrives waits in dataLayer. Both configs use the landing URL so the Ads
+  // conversion linker sees the gclid even if the visitor has already moved
+  // to another route; conversion_linker stays at its default (on).
   window.gtag("js", new Date());
   if (GA4_ID) {
-    window.gtag("config", GA4_ID, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
+    window.gtag("config", GA4_ID, {
+      send_page_view: false,
+      page_location: LANDING_URL,
+      ...(debug ? { debug_mode: true } : {}),
+    });
   }
-  if (ADS_ID) window.gtag("config", ADS_ID);
+  if (ADS_ID) window.gtag("config", ADS_ID, { page_location: LANDING_URL });
 
-  // Load the library after the page has rendered so it doesn't compete
-  // with the hero image. Events fired before then are queued in dataLayer.
-  const load = () => {
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID || ADS_ID)}`;
-    document.head.appendChild(s);
+  const s = document.createElement("script");
+  s.async = true;
+  s.onload = () => {
+    gtagSettled = true;
+    debugLog("gtag.js loaded");
   };
-  if (document.readyState === "complete") load();
-  else window.addEventListener("load", load, { once: true });
+  s.onerror = () => {
+    gtagSettled = true;
+    debugLog("gtag.js failed to load (blocked?)");
+  };
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID || ADS_ID)}`;
+  document.head.appendChild(s);
 };
 
 const sendAdsConversion = (kind, extra = {}) => {
@@ -109,8 +147,24 @@ const sendGa4Event = (name, params = {}) => {
     debugLog(`ga4 "${name}" skipped (missing VITE_GA4_ID)`, params);
     return;
   }
-  window.gtag("event", name, { send_to: GA4_ID, ...params });
+  window.gtag("event", name, { send_to: GA4_ID, page_location: window.location.href, ...params });
   debugLog(`ga4 "${name}"`, params);
+};
+
+export const keepAdClickIdsInUrl = () => {
+  if (gtagSettled || ![...landingAdParams.keys()].length) return;
+  const url = new URL(window.location.href);
+  let changed = false;
+  for (const [k, v] of landingAdParams) {
+    if (!url.searchParams.has(k)) {
+      url.searchParams.set(k, v);
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  // replaceState: no new history entry, router state (e.g. lead id) untouched.
+  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  debugLog("kept ad click id in URL until gtag.js loads", url.pathname + url.search);
 };
 
 export const trackPageView = (path) => {

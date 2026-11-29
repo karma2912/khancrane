@@ -33,7 +33,7 @@ const services = [
     image: heavyEquipment,
     description: "Expert installation and positioning of heavy machinery for manufacturing plants and industrial facilities. We provide turnkey solutions for equipment placement and alignment.",
     features: [
-      "Millimeter precision",
+      "Precise placement",
       "Factory equipment expertise",
       "Safety-first approach",
       "Custom lift planning"
@@ -234,24 +234,6 @@ const Services = () => {
                     Our mobile hydraulic cranes provide the perfect balance of mobility and lifting power for loading/unloading operations, lifting up to 14 tonnes.
                   </p>
                   <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                      </svg>
-                      <span>Up to 14-tonne capacity</span>
-                    </li>
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                      </svg>
-                      <span>Certified operators</span>
-                    </li>
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                      </svg>
-                      <span>All-terrain capability</span>
-                    </li>
                   </ul>
                 </div>
               </div>
