@@ -5,14 +5,19 @@ import Footer from "../footer/Footer";
 import FloatingContact from "./FloatingContact";
 import { trackPageView } from "../../lib/tracking";
 
-// Scroll to the top on page change (leaving #anchor links alone) and send
-// one GA4 page_view per route. Child pages set document.title in their own
-// effects, which run before this one, so the title is already current.
-const RouteEffects = () => {
+// Scroll to the top on page change, but leave #anchor links alone.
+const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
+  return null;
+};
+
+// One GA4 page_view per route. Rendered AFTER <Outlet/>: sibling effects run
+// in tree order, so the page's usePageMeta has already set document.title.
+const PageViewTracker = () => {
+  const { pathname } = useLocation();
   useEffect(() => {
     trackPageView(pathname);
   }, [pathname]);
@@ -21,11 +26,12 @@ const RouteEffects = () => {
 
 const Layout = () => (
   <>
-    <RouteEffects />
+    <ScrollToTop />
     <Navbar />
     <main>
       <Outlet />
     </main>
+    <PageViewTracker />
     <Footer />
     <FloatingContact />
   </>
