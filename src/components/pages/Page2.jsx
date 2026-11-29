@@ -39,7 +39,7 @@ const Page2 = () => {
         <img
           src={kcImg}
           className="h-full max-h-[40rem] w-auto object-contain"
-          alt="Khan Crane"
+          alt="SK Crane Services crane at work"
           style={{ maxWidth: "100%" }}
         />
       </div>
@@ -54,16 +54,16 @@ const Page2 = () => {
               <div className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold flex gap-5">
                 <div className="w-1 bg-yellow-500"></div>
                 <div>
-                  HOW WE BECAME BEST
+                  WHY MUMBAI TRUSTS
                   <br />
-                  AMONG OTHERS
+                  SK CRANE SERVICES
                 </div>
               </div>
             </div>
             <div className="text-base pt-4">
-              Relevant and Trusted in the market from 20 YEARS. More than 1000+{' '}
+              Trusted across Mumbai since 2011: 15+ years and 1000+{' '}
               <br className="hidden lg:block" />
-              happy customers from the date we started
+              projects completed for builders, factories and warehouses.
             </div>
           </div>
 

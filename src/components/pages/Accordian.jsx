@@ -60,7 +60,7 @@ const Accordion = () => {
         >
           <div className="p-5 border border-gray-200 bg-white">
             <p className="text-gray-600">
-              SK Cranes stands out in the industry due to our <strong>11+ years of experience</strong>, <strong>1000+ successful projects</strong>, and <strong>award-winning services</strong>. We offer the best prices in the market, ensuring cost-effective solutions without compromising on quality. Our team of experts is dedicated to providing safe, reliable, and efficient crane services across Mumbai.
+              SK Cranes stands out in the industry due to our <strong>15+ years of experience</strong> (since 2011), <strong>1000+ successful projects</strong> and <strong>certified operators</strong>. We offer the best prices in the market, ensuring cost-effective solutions without compromising on quality. Our team of experts is dedicated to providing safe, reliable, and efficient crane services across Mumbai.
             </p>
           </div>
         </div>

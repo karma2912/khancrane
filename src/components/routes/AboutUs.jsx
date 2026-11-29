@@ -47,7 +47,7 @@ const AboutUs = () => {
           </h1>
         </div>
         <p className="mt-6 text-base md:text-lg max-w-3xl mx-auto">
-          Your Trusted Partner in Crane Services Since 2012
+          Your Trusted Partner in Crane Services Since 2011
         </p>
       </motion.div>
 
@@ -62,7 +62,7 @@ const AboutUs = () => {
           >
             <img 
               src={crane1} 
-              alt="Khan Crane" 
+              alt="SK Crane Services crane on a Mumbai site" 
               className="w-full h-auto max-h-[30rem] object-cover rounded-xl shadow-lg border-4 border-yellow-500"
             />
           </motion.div>
@@ -79,7 +79,7 @@ const AboutUs = () => {
               WHO WE ARE
             </h2>
             <p className="text-base md:text-lg mb-4">
-              With <span className="font-bold text-yellow-600">11+ years of experience</span>, we have successfully completed <span className="font-bold">1000+ projects</span> and won <span className="font-bold">2 prestigious awards</span> in the crane service industry.
+              With <span className="font-bold text-yellow-600">15+ years of experience</span> (since 2011), we have successfully completed <span className="font-bold">1000+ projects</span> across Mumbai.
             </p>
             <p className="text-base md:text-lg mb-6">
               Our extensive fleet includes <span className="font-bold">Mobile Cranes</span>, <span className="font-bold">Hydraulic Cranes</span>, and <span className="font-bold">JCBs</span> to handle all your heavy lifting needs with precision and safety.
@@ -111,7 +111,7 @@ const AboutUs = () => {
             { 
               icon: "🚀", 
               title: "Experienced Team", 
-              desc: "11+ years handling complex crane operations with precision and safety." 
+              desc: "15+ years handling complex crane operations with precision and safety." 
             },
             { 
               icon: "💰", 
@@ -124,7 +124,7 @@ const AboutUs = () => {
               desc: "Comprehensive services from crane rentals to complete project solutions." 
             },
             { 
-              icon: "🏆", 
+              icon: "✅", 
               title: "Proven Track", 
               desc: "Successfully completed 1000+ projects with client satisfaction." 
             },

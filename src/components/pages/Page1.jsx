@@ -24,7 +24,7 @@ const Page1 = () => {
       image: materialUnloading,
       description: "Specialized in bulk material unloading for construction and industrial applications. Our cranes can handle steel beams, concrete panels, piping, and other construction materials with care.",
       features: [
-        "Up to 50-ton capacity",
+        "Up to 14-tonne capacity",
         "Fragile material expertise",
         "On-site coordination",
         "Custom rigging solutions"
@@ -161,9 +161,9 @@ const Page1 = () => {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full bg-amber-500 text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300 font-medium">
+                <Link to="/services" className="block text-center w-full bg-amber-500 text-[#1b273a] px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300 font-semibold">
                   Service Details
-                </button>
+                </Link>
               </div>
             </motion.div>
           ))}

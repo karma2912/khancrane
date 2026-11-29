@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PhoneLink } from "../layout/ContactLinks";
 import { PHONES } from "../../config/business";
 import { motion } from "framer-motion";
@@ -24,7 +25,7 @@ const services = [
     image: materialUnloading,
     description: "Specialized in bulk material unloading for construction and industrial applications. Our cranes can handle steel beams, concrete panels, piping, and other construction materials with care.",
     features: [
-      "Up to 50-ton capacity",
+      "Up to 14-tonne capacity",
       "Fragile material expertise",
       "On-site coordination",
       "Custom rigging solutions"
@@ -72,13 +73,12 @@ const Services = () => {
             Precision crane services for industrial, construction, and logistics needs. 
             Our certified operators ensure safe and efficient material handling for your projects.
           </p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="mt-8  text-white px-8 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 transition-all duration-300 font-semibold shadow-lg"
+          <Link
+            to="/contact"
+            className="inline-block mt-8 text-[#1b273a] px-8 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 transition-all duration-300 font-semibold shadow-lg"
           >
             Request Service Quote
-          </motion.button>
+          </Link>
         </motion.div>
         
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 to-transparent"></div>
@@ -134,9 +134,9 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full bg-amber-500 text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300 font-medium">
-                  Service Details
-                </button>
+                <Link to="/contact" className="block text-center w-full bg-amber-500 text-[#1b273a] px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300 font-semibold">
+                  Get a Quote
+                </Link>
               </div>
             </motion.div>
           ))}
@@ -231,20 +231,20 @@ const Services = () => {
                 <div className="p-8 md:w-1/2">
                   <h3 className="text-2xl font-bold text-[#1b273a] mb-3">Mobile Hydraulic Cranes</h3>
                   <p className="text-gray-600 mb-4">
-                    Our 25-300 ton hydraulic cranes provide the perfect balance of mobility and lifting power for loading/unloading operations.
+                    Our mobile hydraulic cranes provide the perfect balance of mobility and lifting power for loading/unloading operations, lifting up to 14 tonnes.
                   </p>
                   <ul className="space-y-2 text-gray-700">
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                       </svg>
-                      <span>25-300 ton capacity range</span>
+                      <span>Up to 14-tonne capacity</span>
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                       </svg>
-                      <span>Extendable booms up to 60m</span>
+                      <span>Certified operators</span>
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -275,14 +275,14 @@ const Services = () => {
                 <div className="p-8 md:w-1/2">
                   <h3 className="text-2xl font-bold text-[#1b273a] mb-3">Specialized Forklifts</h3>
                   <p className="text-gray-600 mb-4">
-                    For warehouse and tight space operations, our heavy-duty forklifts handle up to 15 tons with precision.
+                    For warehouse and tight space operations, our heavy-duty forklifts handle loads up to 14 tonnes with precision.
                   </p>
                   <ul className="space-y-2 text-gray-700">
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                       </svg>
-                      <span>3-15 ton capacity</span>
+                      <span>Up to 14-tonne capacity</span>
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-amber-500 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,9 +338,9 @@ const Services = () => {
             viewport={{ once: true }}
             className="flex flex-col sm:flex-row justify-center gap-4"
           >
-            <button className="bg-amber-500 text-white px-8 py-3 rounded-lg hover:bg-amber-600 transition duration-300 font-semibold shadow-lg">
+            <Link to="/contact" className="bg-amber-500 text-[#1b273a] px-8 py-3 rounded-lg hover:bg-amber-600 transition duration-300 font-semibold shadow-lg">
               Get a Free Quote
-            </button>
+            </Link>
             <PhoneLink
               placement="services_cta"
               className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-gray-900 transition duration-300 font-semibold"

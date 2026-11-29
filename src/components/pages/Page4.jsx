@@ -23,9 +23,9 @@ const Page4 = () => {
                 </div>
               </div>
               <div className="text-base pt-4">
-                We are ruling this market in kandivali since 20 years.Here{" "}
+                Serving Kandivali and all of Mumbai since 2011. Here{" "}
                 <br />
-                are our few projects and work on sites
+                are a few of our projects and work sites.
               </div>
             </div>
             <div className="pt-10"></div>
