@@ -39,7 +39,7 @@ const Navbar = () => {
               <FaPhoneVolume className="text-2xl mr-2" aria-hidden="true" />
               <div>
                 <div className="text-sm">Call 24/7:</div>
-                <PhoneLink placement="header" className="font-medium hover:text-yellow-600" />
+                <PhoneLink placement="header" className="font-medium hover:text-yellow-700" />
               </div>
             </div>
             <Link
@@ -69,7 +69,7 @@ const Navbar = () => {
                   to={item.to}
                   end
                   className={({ isActive }) =>
-                    isActive ? "text-yellow-600 font-semibold" : "text-gray-700"
+                    isActive ? "text-yellow-700 font-semibold" : "text-gray-700"
                   }
                   onClick={close}
                 >
@@ -97,8 +97,8 @@ const Navbar = () => {
                 end
                 className={({ isActive }) =>
                   isActive
-                    ? "text-yellow-600 font-semibold"
-                    : "text-gray-700 hover:text-yellow-600"
+                    ? "text-yellow-700 font-semibold"
+                    : "text-gray-700 hover:text-yellow-700"
                 }
               >
                 {item.label}

@@ -13,7 +13,7 @@ const FloatingContact = () => (
     </WhatsAppLink>
     <PhoneLink
       placement="floating"
-      className="w-14 h-14 flex items-center justify-center rounded-full shadow-lg bg-yellow-500 text-white hover:bg-yellow-600 transition-colors duration-300"
+      className="w-14 h-14 flex items-center justify-center rounded-full shadow-lg bg-yellow-500 text-[#1b273a] hover:bg-yellow-600 transition-colors duration-300"
       aria-label="Call us"
     >
       <FaPhoneAlt className="w-6 h-6" aria-hidden="true" />

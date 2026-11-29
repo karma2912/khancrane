@@ -88,8 +88,8 @@ const Page1 = () => {
             </div>
           </div>
           <div className='pt-10 animate-fade-in opacity-0 transition-opacity duration-1000 delay-700'>
-            <Link className='h-14 w-36 bg-yellow-500 p-3 transition-colors duration-300 hover:bg-yellow-600 rounded-lg flex items-center justify-center' to='/about'>
-              LEARN MORE
+            <Link className='h-14 w-36 bg-yellow-500 text-[#1b273a] font-semibold p-3 transition-colors duration-300 hover:bg-yellow-600 rounded-lg flex items-center justify-center' to='/about'>
+              ABOUT US
             </Link>
           </div>
         </div>

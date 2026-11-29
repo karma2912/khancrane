@@ -78,14 +78,14 @@ const AboutUs = () => {
               WHO WE ARE
             </h2>
             <p className="text-base md:text-lg mb-4">
-              With <span className="font-bold text-yellow-600">15+ years of experience</span> (since 2011), we have successfully completed <span className="font-bold">1000+ projects</span> across Mumbai.
+              With <span className="font-bold text-yellow-700">15+ years of experience</span> (since 2011), we have successfully completed <span className="font-bold">1000+ projects</span> across Mumbai.
             </p>
             <p className="text-base md:text-lg mb-6">
               Our extensive fleet includes <span className="font-bold">Mobile Cranes</span>, <span className="font-bold">Hydraulic Cranes</span>, and <span className="font-bold">JCBs</span> to handle all your heavy lifting needs with precision and safety.
             </p>
             <Link 
               to="/services" 
-              className="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300"
+              className="inline-block bg-yellow-500 hover:bg-yellow-600 text-[#1b273a] font-semibold py-3 px-6 rounded-lg transition-colors duration-300"
             >
               OUR SERVICES
             </Link>
@@ -195,9 +195,9 @@ const AboutUs = () => {
                 <p className="text-gray-700 mb-4">{service.desc}</p>
                 <Link 
                   to="/services" 
-                  className="text-yellow-600 hover:text-yellow-700 font-medium inline-flex items-center"
+                  className="text-yellow-700 hover:text-yellow-800 font-medium inline-flex items-center"
                 >
-                  Learn more <FaArrowRight className="ml-2" aria-hidden="true" />
+                  See all services <FaArrowRight className="ml-2" aria-hidden="true" />
                 </Link>
               </div>
             </motion.div>
@@ -218,7 +218,7 @@ const AboutUs = () => {
         </p>
         <Link 
           to="/contact" 
-          className="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-300"
+          className="inline-block bg-yellow-500 hover:bg-yellow-600 text-[#1b273a] font-semibold py-3 px-8 rounded-lg transition-colors duration-300"
         >
           CONTACT US NOW
         </Link>

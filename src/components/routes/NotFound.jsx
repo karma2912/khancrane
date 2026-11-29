@@ -7,7 +7,7 @@ const NotFound = () => {
   usePageMeta({ title: "Page Not Found | SK Crane Services", noindex: true });
   return (
   <section className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6 py-20 bg-gray-50">
-    <p className="text-yellow-600 font-semibold tracking-wide">404</p>
+    <p className="text-yellow-700 font-semibold tracking-wide">404</p>
     <h1 className="mt-2 text-3xl md:text-4xl font-bold text-[#1b273a]">Page not found</h1>
     <p className="mt-4 text-gray-700 max-w-md">
       The page you were looking for doesn&apos;t exist. Need a crane now? Call us or go back to the homepage.

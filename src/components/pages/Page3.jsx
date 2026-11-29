@@ -38,7 +38,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
+              ABOUT OUR CRANES <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -61,7 +61,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
+              ABOUT OUR CRANES <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -84,7 +84,7 @@ const Page3 = () => {
               to="/about"
               className="block w-full py-3 border-t-2 border-gray-200 text-center font-semibold hover:bg-gray-100 transition-colors"
             >
-              LEARN MORE <FaArrowRight className="inline ml-2" aria-hidden="true" />
+              ABOUT OUR CRANES <FaArrowRight className="inline ml-2" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -92,7 +92,7 @@ const Page3 = () => {
 
       <Link
         to="/services"
-        className="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-300"
+        className="inline-block bg-yellow-500 hover:bg-yellow-600 text-[#1b273a] font-semibold py-3 px-8 rounded-lg transition-colors duration-300"
       >
         MORE SERVICES
       </Link>
