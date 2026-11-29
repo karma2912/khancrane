@@ -1,3 +1,5 @@
+//this is the footer component
+
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
