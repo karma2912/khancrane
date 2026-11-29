@@ -1,0 +1,12 @@
+# Netlify routing for the single-page app.
+# Real files (/, /assets/*, /robots.txt, /sitemap.xml, images) are served
+# before these rules apply. Netlify ignores the trailing slash when matching,
+# and query strings (?gclid=...) pass through untouched.
+
+# Known app routes -> the SPA shell with HTTP 200
+/services    /index.html   200
+/about       /index.html   200
+/contact     /index.html   200
+
+# Anything else -> the SPA shell with a real HTTP 404 (React renders NotFound)
+/*           /index.html   404
