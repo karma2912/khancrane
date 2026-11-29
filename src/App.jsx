@@ -8,6 +8,7 @@ import Services from "./components/routes/Services";
 import AboutUs from "./components/routes/AboutUs";
 import Contact from "./components/routes/Contact";
 import NotFound from "./components/routes/NotFound";
+import ThankYou from "./components/routes/ThankYou";
 
 const Home = () => (
   <>
@@ -26,6 +27,7 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/thank-you" element={<ThankYou />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

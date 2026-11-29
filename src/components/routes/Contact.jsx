@@ -1,38 +1,96 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
+import { FaPhoneAlt, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
+import { PHONES, fullAddress } from "../../config/business";
+import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
+
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
+
+const EQUIPMENT_OPTIONS = [
+  "Hydra Crane",
+  "Farana Crane",
+  "Mobile Crane",
+  "Hydraulic Crane",
+  "Forklift",
+  "JCB",
+  "Clip Service",
+  "Not sure / need advice",
+];
+
+// Accepts "98xxxxxxxx", "+91 98xxx xxxxx", "098xxxxxxxx" -> 10 digits, else null.
+const normalizePhone = (raw) => {
+  let digits = String(raw).replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return /^\d{10}$/.test(digits) ? digits : null;
+};
+
+const todayIso = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
+
+const newLeadId = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID?.()) ||
+  `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+const inputClass =
+  "w-full bg-white rounded border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 text-base outline-none text-gray-800 py-2 px-3 transition-colors duration-200";
+const labelClass = "block leading-7 text-sm text-gray-700";
+
 const Contact = () => {
-  const [isSent, setIsSent] = useState(false); 
-  const [isSubmitting, setIsSubmitting] = useState(false); 
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setIsSubmitting(true); 
+    setError("");
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
 
-    const formData = new FormData(event.target);
-    formData.append("access_key", "70aef623-8b37-4dbf-8ccf-b508057e5c31");
+    const phone = normalizePhone(data.phone);
+    if (!phone) {
+      setPhoneError("Please enter a 10-digit mobile number.");
+      form.elements.phone.focus();
+      return;
+    }
+    setPhoneError("");
 
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
+    if (!WEB3FORMS_KEY) {
+      console.error("VITE_WEB3FORMS_KEY is not set; the form cannot be sent.");
+      setError("Sorry, the form isn't working right now. Please call or WhatsApp us instead.");
+      return;
+    }
 
+    setIsSubmitting(true);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: json,
-      }).then((res) => res.json());
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data,
+          phone: `+91 ${phone}`,
+          access_key: WEB3FORMS_KEY,
+          subject: `New enquiry: ${data.equipment || "crane"} in ${data.area || "Mumbai"}`,
+          from_name: "SK Crane Services website",
+        }),
+      }).then((r) => r.json());
 
       if (res.success) {
-        console.log("Success", res);
-        setIsSent(true); 
-        event.target.reset(); 
+        navigate("/thank-you", { state: { leadId: newLeadId(), equipment: data.equipment } });
+        return;
       }
-    } catch (error) {
-      console.error("Error:", error);
+      console.error("Web3Forms error:", res);
+      setError("Sorry, your message could not be sent. Please call or WhatsApp us instead.");
+    } catch (err) {
+      console.error("Web3Forms request failed:", err);
+      setError("Network problem, your message was not sent. Please call or WhatsApp us instead.");
     } finally {
-      setIsSubmitting(false); 
+      setIsSubmitting(false);
     }
   };
 
@@ -45,80 +103,120 @@ const Contact = () => {
           content="Learn about SK Crane Service – a leading crane rental company in Mumbai with over 11 years of experience and 1000+ successful projects."
         />
       </Helmet>
-      <section className="text-gray-600 body-font relative">
+      <section className="text-gray-700 relative">
         <div className="absolute inset-0 bg-gray-300">
           <iframe
             width="100%"
             height="100%"
             frameBorder="0"
-            marginHeight="0"
-            marginWidth="0"
-            title="Google Map Location"
-            scrolling="no"
+            loading="lazy"
+            title="Map: SK Crane Services, Charkop, Kandivali West"
             src="https://maps.google.com/maps?q=Room%20No%20Cen-288,%20Khan%20Galli,%20Charkop%20Kandivali%20West,%20Mumbai,%20Pin%20400067&hl=en&z=16&output=embed"
             style={{ filter: "grayscale(1) contrast(1.2) opacity(0.4)" }}
           ></iframe>
         </div>
-        <div className="container px-5 py-24 mx-auto flex">
-          <div className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
-            <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">
-              Contact Us
-            </h2>
-            <p className="leading-relaxed mb-5 text-gray-600">
-              Our team will contact you in under 24 Hours
+        <div className="container px-5 py-12 md:py-24 mx-auto flex">
+          <div className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-6 md:p-8 flex flex-col md:ml-auto w-full relative z-10 shadow-md">
+            <h1 className="text-gray-900 text-2xl mb-1 font-semibold">Contact Us</h1>
+            <p className="leading-relaxed mb-4 text-gray-700">
+              We reply on WhatsApp/phone within minutes.
             </p>
+
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <PhoneLink
+                placement="contact_page"
+                className="flex items-center justify-center gap-2 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-600 font-semibold text-[#1b273a]"
+              >
+                <FaPhoneAlt aria-hidden="true" /> Call
+              </PhoneLink>
+              <WhatsAppLink
+                placement="contact_page"
+                className="flex items-center justify-center gap-2 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5b] font-semibold text-[#0b3d1e]"
+              >
+                <FaWhatsapp aria-hidden="true" /> WhatsApp
+              </WhatsAppLink>
+            </div>
+            <p className="text-sm text-gray-700 mb-1">
+              {PHONES.primary.display} (calls &amp; WhatsApp) · {PHONES.secondary.display} (calls)
+            </p>
+            <p className="text-sm text-gray-700 mb-6 flex items-start gap-2">
+              <FaMapMarkerAlt className="mt-1 shrink-0" aria-hidden="true" /> {fullAddress()}
+            </p>
+
             <form onSubmit={onSubmit}>
-              <div className="relative mb-4">
-                <label
-                  htmlFor="email"
-                  className="leading-7 text-sm text-gray-600"
-                >
-                  Email
-                </label>
+              {/* Web3Forms honeypot: hidden from people, bots tick it */}
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+
+              <div className="mb-4">
+                <label htmlFor="name" className={labelClass}>Name *</label>
+                <input type="text" id="name" name="name" autoComplete="name" className={inputClass} required />
+              </div>
+              <div className="mb-4">
+                <label htmlFor="phone" className={labelClass}>Mobile number *</label>
                 <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="w-full bg-white rounded border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="10-digit mobile number"
+                  aria-invalid={phoneError ? "true" : undefined}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  onInput={() => phoneError && setPhoneError("")}
+                  className={inputClass}
+                  required
+                />
+                {phoneError && (
+                  <p id="phone-error" className="text-sm text-red-700 mt-1">{phoneError}</p>
+                )}
+              </div>
+              <div className="mb-4">
+                <label htmlFor="area" className={labelClass}>Area / site location *</label>
+                <input
+                  type="text"
+                  id="area"
+                  name="area"
+                  placeholder="e.g. Kandivali West"
+                  autoComplete="address-level3"
+                  className={inputClass}
                   required
                 />
               </div>
-              <div className="relative mb-4">
-                <label
-                  htmlFor="message"
-                  className="leading-7 text-sm text-gray-600"
-                >
-                  Message
-                </label>
+              <div className="mb-4">
+                <label htmlFor="equipment" className={labelClass}>Equipment needed *</label>
+                <select id="equipment" name="equipment" className={inputClass} required defaultValue="">
+                  <option value="" disabled>Select equipment</option>
+                  {EQUIPMENT_OPTIONS.map((o) => (
+                    <option key={o} value={o}>{o}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="mb-4">
+                <label htmlFor="date_needed" className={labelClass}>Date needed</label>
+                <input type="date" id="date_needed" name="date_needed" min={todayIso()} className={inputClass} />
+              </div>
+              <div className="mb-4">
+                <label htmlFor="message" className={labelClass}>Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  className="w-full bg-white rounded border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-indigo-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out"
-                  required
+                  placeholder="Load weight, site details, timing…"
+                  className={`${inputClass} h-28 resize-none`}
                 ></textarea>
               </div>
               <button
                 type="submit"
-                className={`text-white ${
-                  isSubmitting || isSent
-                    ? "bg-yellow-600 cursor-not-allowed"
-                    : "bg-yellow-500 hover:bg-yellow-600"
-                } border-0 py-2 px-6 focus:outline-none rounded text-lg transition-colors duration-200`}
-                disabled={isSubmitting || isSent} 
+                className={`w-full text-[#1b273a] font-semibold ${
+                  isSubmitting ? "bg-yellow-600 cursor-not-allowed" : "bg-yellow-500 hover:bg-yellow-600"
+                } border-0 py-3 px-6 focus:outline-none rounded text-lg transition-colors duration-200`}
+                disabled={isSubmitting}
               >
-                {isSubmitting
-                  ? "Sending..."
-                  : isSent
-                  ? "Message Sent!"
-                  : "Send Message"}
+                {isSubmitting ? "Sending..." : "Send Enquiry"}
               </button>
-              {isSent && (
-                <p className="text-xs text-green-500 mt-3">
-                  Your message has been sent successfully!
-                </p>
+              {error && (
+                <p role="alert" className="text-sm text-red-700 mt-3">{error}</p>
               )}
             </form>
-            
           </div>
         </div>
       </section>
