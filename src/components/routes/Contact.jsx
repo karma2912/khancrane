@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaPhoneAlt, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
-import { PHONES, fullAddress } from "../../config/business";
+import { PHONES, fullAddress, mapEmbedUrl } from "../../config/business";
 import { PhoneLink, WhatsAppLink } from "../layout/ContactLinks";
 import { usePageMeta } from "../../hooks/usePageMeta";
 
@@ -44,7 +44,7 @@ const Contact = () => {
   usePageMeta({
     title: "Contact SK Crane Services | Call or WhatsApp 24/7",
     description:
-      "Call or WhatsApp +91 99675 19974 for crane hire in Mumbai, we reply within minutes. Room No Cen-288, Khan Galli, Charkop, Kandivali West, Mumbai 400067.",
+      "Call or WhatsApp +91 99675 19974 for crane hire in Mumbai, we reply within minutes. Gandhi Nagar, Charkop, Kandivali West, opp. Garuda Petrol Pump, Mumbai 400067.",
     path: "/contact",
   });
   const navigate = useNavigate();
@@ -110,7 +110,7 @@ const Contact = () => {
             frameBorder="0"
             loading="lazy"
             title="Map: SK Crane Services, Charkop, Kandivali West"
-            src="https://maps.google.com/maps?q=Room%20No%20Cen-288,%20Khan%20Galli,%20Charkop%20Kandivali%20West,%20Mumbai,%20Pin%20400067&hl=en&z=16&output=embed"
+            src={mapEmbedUrl()}
             style={{ filter: "grayscale(1) contrast(1.2) opacity(0.4)" }}
           ></iframe>
         </div>

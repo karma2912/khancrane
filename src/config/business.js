@@ -12,8 +12,12 @@ export const BUSINESS = {
   projectsLabel: "1000+",
   maxCapacityLabel: "14 tonnes",
   address: {
-    street: "Room No Cen-288, Khan Galli, Charkop",
-    locality: "Kandivali West",
+    // Shown on the site exactly as written (footer, contact page).
+    display:
+      "GANDHI NGR RAHIVASI SEVA SOCIETY GANDHI NGR, CHARKOP, KANDIVLI(W) OPP.GARUDA PETROL PUMP GALLI MUMBAI 400067",
+    // Google Maps can't geocode the society name, so the map searches for the
+    // lane it is on (opposite Garuda Petrol Pump, Charkop).
+    mapQuery: "Garuda Petrol Pump Ln, Charkop, Kandivali West, Mumbai 400067",
     city: "Mumbai",
     postalCode: "400067",
     region: "Maharashtra",
@@ -21,10 +25,10 @@ export const BUSINESS = {
   },
 };
 
-export const fullAddress = () => {
-  const a = BUSINESS.address;
-  return `${a.street}, ${a.locality}, ${a.city} ${a.postalCode}`;
-};
+export const fullAddress = () => BUSINESS.address.display;
+
+export const mapEmbedUrl = () =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(BUSINESS.address.mapQuery)}&hl=en&z=16&output=embed`;
 
 // `e164` is used in tel:/wa.me links, `display` is what people read.
 export const PHONES = {
